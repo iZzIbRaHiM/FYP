@@ -1,0 +1,10 @@
+fastapi==0.104.1
+uvicorn==0.24.0
+pillow>=10.0.0
+numpy
+transformers>=4.57.0
+accelerate>=0.20.0
+peft>=0.10.0
+qwen-vl-utils
+sentencepiece
+python-multipart

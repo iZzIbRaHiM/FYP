@@ -1,0 +1,41 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "links": [],
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Inference Requests",
+      "targets": [{"expr": "sum(bite_ai_inference_requests_total)"}],
+      "gridPos": {"x": 0, "y": 0, "w": 8, "h": 6}
+    },
+    {
+      "type": "stat",
+      "title": "Inference Success",
+      "targets": [{"expr": "sum(bite_ai_inference_success_total)"}],
+      "gridPos": {"x": 8, "y": 0, "w": 8, "h": 6}
+    },
+    {
+      "type": "stat",
+      "title": "Inference Failures",
+      "targets": [{"expr": "sum(bite_ai_inference_failure_total)"}],
+      "gridPos": {"x": 16, "y": 0, "w": 8, "h": 6}
+    },
+    {
+      "type": "graph",
+      "title": "Inference Latency",
+      "targets": [{"expr": "histogram_quantile(0.95, sum(rate(bite_ai_inference_latency_seconds_bucket[5m])) by (le))"}],
+      "gridPos": {"x": 0, "y": 6, "w": 24, "h": 8}
+    }
+  ],
+  "schemaVersion": 36,
+  "style": "dark",
+  "tags": ["bite-ai"],
+  "templating": {"list": []},
+  "time": {"from": "now-6h", "to": "now"},
+  "timezone": "",
+  "title": "BITE AI Overview",
+  "version": 1
+}

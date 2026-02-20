@@ -1,0 +1,145 @@
+/**
+ * AI Verification Page (Dentist) - BITE AI Platform
+ * Review AI-generated diagnoses and provide expert validation
+ */
+
+import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import {
+  CheckCircleIcon,
+  XCircleIcon,
+  ClockIcon,
+  MagnifyingGlassIcon,
+  EyeIcon,
+  DocumentTextIcon,
+  SparklesIcon,
+  XMarkIcon,
+} from '@heroicons/react/24/outline';
+import { format } from 'date-fns';
+import Card from '../../components/common/Card';
+import Button from '../../components/common/Button';
+import { Badge } from '../../components/common/Badge';
+import Input from '../../components/common/Input';
+import api from '../../services/api';
+
+interface Diagnosis {
+  id: number;
+  image: {
+    id: number;
+    patient: {
+      id: number;
+      first_name: string;
+      last_name: string;
+      email: string;
+    };
+    image_url: string;
+    uploaded_at: string;
+  };
+  primary_diagnosis: string;
+  confidence_score: number;
+  severity: string;
+  status: string;
+  findings: string;
+  recommendations: string;
+  reviewed_by: any;
+  review_notes: string;
+  reviewed_at: string | null;
+  created_at: string;
+  heatmap_image?: string;
+}
+
+const AIVerification: React.FC = () => {
+  const [selectedTab, setSelectedTab] = useState<'pending' | 'approved' | 'rejected'>('pending');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedDiagnosis, setSelectedDiagnosis] = useState<Diagnosis | null>(null);
+  const [reviewNotes, setReviewNotes] = useState('');
+  const [diagnoses, setDiagnoses] = useState<Diagnosis[]>([]);
+  const [stats, setStats] = useState({
+    pendingCount: 0,
+    approvedToday: 0,
+    rejectedToday: 0,
+    accuracy: '0.0',
+  });
+  const [loading, setLoading] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    fetchDiagnoses();
+    fetchStats();
+  }, [selectedTab]);
+
+  // Map frontend status to backend status
+  const statusMap = {
+    pending: 'PENDING_REVIEW',
+    approved: 'CONFIRMED',
+    rejected: 'REJECTED',
+  };
+
+  const fetchDiagnoses = async () => {
+    try {
+      setLoading(true);
+      const response = await api.get('/diagnoses/', {
+        params: { status: statusMap[selectedTab] },
+      });
+      setDiagnoses(response.results || response.data || []);
+    } catch (error) {
+      console.error('Error fetching diagnoses:', error);
+      setDiagnoses([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fetchStats = async () => {
+    try {
+      const today = format(new Date(), 'yyyy-MM-dd');
+      
+      const [pending, approved, rejected] = await Promise.all([
+        api.get('/diagnoses/', { params: { status: 'PENDING_REVIEW' } }),
+        api.get('/diagnoses/', { params: { status: 'CONFIRMED' } }),
+        api.get('/diagnoses/', { params: { status: 'REJECTED' } }),
+      ]);
+
+      const approvedToday = (approved.results || []).filter((d: any) => 
+        format(new Date(d.reviewed_at || d.updated_at), 'yyyy-MM-dd') === today
+      );
+      
+      const rejectedToday = (rejected.results || []).filter((d: any) => 
+        format(new Date(d.reviewed_at || d.updated_at), 'yyyy-MM-dd') === today
+      );
+
+      const totalReviewed = (approved.results || []).length + (rejected.results || []).length;
+      const totalApproved = (approved.results || []).length;
+      const accuracy = totalReviewed > 0 ? ((totalApproved / totalReviewed) * 100).toFixed(1) : '0.0';
+
+      setStats({
+        pendingCount: (pending.results || []).length,
+        approvedToday: approvedToday.length,
+        rejectedToday: rejectedToday.length,
+        accuracy,
+      });
+    } catch (error) {
+      console.error('Error fetching stats:', error);
+    }
+  };
+
+  const handleReview = async (diagnosisId: number, status: 'CONFIRMED' | 'REJECTED') => {
+    try {
+      setSubmitting(true);
+      await api.patch(\`/diagnoses/\${diagnosisId}/review/\`, {
+        status,
+        review_notes: reviewNotes,
+      });
+      
+      await fetchDiagnoses();
+      await fetchStats();
+      
+      setSelectedDiagnosis(null);
+      setReviewNotes('');
+    } catch (error) {
+      console.error('Error reviewing diagnosis:', error);
+      alert('Failed to review diagnosis. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };

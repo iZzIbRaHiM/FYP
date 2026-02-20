@@ -1,0 +1,115 @@
+@startuml Dentist_Use_Cases
+
+!define DENTIST_COLOR #E6E6FA
+!define SYSTEM_COLOR #E8FAD1
+!define INCLUDE_COLOR #90EE90
+!define EXTEND_COLOR #FFD700
+
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+
+title BITE AI Platform - Dentist Use Case Diagram
+
+actor Dentist as dentist <<User>>
+actor "Email System" as email <<External System>>
+actor "AI Engine" as ai <<External System>>
+
+rectangle "BITE AI Platform" {
+
+    ' Authentication & Account Management
+    package "Authentication & Account" DENTIST_COLOR {
+        usecase (Login to System) as UC_D1
+        usecase (Handle Two-Factor Authentication) as UC_D1.1
+        usecase (Reset Password) as UC_D2
+        usecase (Manage Profile & License) as UC_D3
+        usecase (Change Email) as UC_D3.1
+        usecase (Deactivate Account) as UC_D3.2
+    }
+
+    ' Appointments & Patients
+    package "Appointments & Patients" SYSTEM_COLOR {
+        usecase (View Assigned Appointments) as UC_D4
+        usecase (Update Appointment Status) as UC_D4.1
+        usecase (View Patient History) as UC_D5
+        usecase (Add Clinical Notes) as UC_D6
+        usecase (Message Patient) as UC_D7
+    }
+
+    ' Imaging & Diagnosis
+    package "Diagnosis & AI" #FFF4CC {
+        usecase (Upload/Review Dental X-ray/Image) as UC_D8
+        usecase (Run AI Pre-analysis) as UC_D9
+        usecase (Create Diagnosis) as UC_D10
+        usecase (Revise Diagnosis) as UC_D10.1
+        usecase (Approve Final Diagnosis) as UC_D10.2
+        usecase (Generate Report PDF) as UC_D10.3
+        usecase (Provide Feedback on AI) as UC_D11
+    }
+
+    ' Analytics & Quality
+    package "Quality & Analytics" #F0E68C {
+        usecase (View Personal Performance Metrics) as UC_D12
+        usecase (Monitor Diagnosis Quality) as UC_D13
+    }
+
+    ' Communication
+    package "Messaging & Notifications" #FFDAB9 {
+        usecase (Receive Notifications) as UC_D14
+        usecase (Respond to Support Tickets) as UC_D15
+    }
+}
+
+' Associations
+
+
+' Dentist associations
+
+dentist --> UC_D1
+
+dentist --> UC_D2
+
+dentist --> UC_D3
+
+dentist --> UC_D4
+
+dentist --> UC_D5
+
+dentist --> UC_D6
+
+dentist --> UC_D7
+
+dentist --> UC_D8
+
+dentist --> UC_D9
+
+dentist --> UC_D10
+
+dentist --> UC_D11
+
+dentist --> UC_D12
+
+dentist --> UC_D13
+
+dentist --> UC_D14
+
+dentist --> UC_D15
+
+' Relationships
+UC_D1 ..> UC_D1.1 : <<extend>>
+UC_D3 ..> UC_D3.1 : <<include>>
+UC_D3 ..> UC_D3.2 : <<extend>>
+
+UC_D4 ..> UC_D4.1 : <<extend>>
+
+UC_D10 ..> UC_D10.1 : <<extend>>
+UC_D10 ..> UC_D10.2 : <<include>>
+UC_D10 ..> UC_D10.3 : <<extend>>
+
+' External System Associations
+UC_D3.1 ..> email : <<uses>>
+UC_D14 ..> email : <<uses>>
+UC_D8 ..> ai : <<uses>>
+UC_D9 ..> ai : <<uses>>
+UC_D11 ..> ai : <<uses>>
+
+@enduml

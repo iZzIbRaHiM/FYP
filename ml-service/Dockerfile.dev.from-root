@@ -1,0 +1,27 @@
+# Build from project root: docker build -f ml-service/Dockerfile.dev.from-root .
+# Copies ml-service + ML_Models into image so no host bind mount is needed (fixes Windows Docker path issues).
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy ml-service code and deps
+COPY ml-service/requirements.txt ml-service/requirements-docker.txt /app/
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+RUN pip install --no-cache-dir -r /app/requirements-docker.txt
+
+COPY ml-service /app
+# Copy ML models into image (no host mount)
+COPY ML_Models /ml_models
+
+RUN mkdir -p /app/cache
+
+ENV VIT_MODEL_DIR=/ml_models/dental_vit_ONNX_FOR_WEB
+EXPOSE 8001
+CMD ["python", "vit_service.py"]

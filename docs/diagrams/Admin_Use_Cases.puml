@@ -1,0 +1,183 @@
+@startuml Admin_Use_Cases
+
+!define ADMIN_COLOR #FFB6C1
+!define SYSTEM_COLOR #87CEEB
+!define INCLUDE_COLOR #90EE90
+!define EXTEND_COLOR #FFD700
+
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+
+title BITE AI Platform - Admin Use Case Diagram
+
+actor Admin as admin <<User>>
+actor "Email System" as email <<External System>>
+actor "AI Engine" as ai <<External System>>
+
+rectangle "BITE AI Platform" {
+    
+    ' Authentication & Account Management
+    package "Authentication & User Management" ADMIN_COLOR {
+        usecase (Login to System) as UC_A1
+        usecase (Manage User Accounts) as UC_A2
+        usecase (Create User Account) as UC_A2.1
+        usecase (Deactivate User Account) as UC_A2.2
+        usecase (Reset User Password) as UC_A2.3
+        usecase (View User Profile) as UC_A2.4
+        usecase (Verify Email) as UC_A1.1
+        usecase (Handle Two-Factor Authentication) as UC_A1.2
+    }
+    
+    ' Dashboard & Analytics
+    package "Dashboard & Analytics" SYSTEM_COLOR {
+        usecase (View Admin Dashboard) as UC_A3
+        usecase (View System Statistics) as UC_A3.1
+        usecase (View User Activity Metrics) as UC_A3.2
+        usecase (Monitor System Health) as UC_A3.3
+        usecase (Generate Analytics Reports) as UC_A4
+        usecase (Export Reports to CSV/PDF) as UC_A4.1
+        usecase (Schedule Automated Reports) as UC_A4.2
+        usecase (View Real-time Analytics) as UC_A3.4
+    }
+    
+    ' AI Performance Monitoring (M20)
+    package "AI Performance Management" #FFE4E1 {
+        usecase (View AI Performance Dashboard) as UC_A5
+        usecase (Monitor Model Accuracy) as UC_A5.1
+        usecase (Compare Model Versions) as UC_A5.2
+        usecase (View Performance by Condition) as UC_A5.3
+        usecase (Analyze Confidence Distribution) as UC_A5.4
+        usecase (Track False Positive/Negative Rates) as UC_A5.5
+        usecase (Review Dentist Feedback Stats) as UC_A5.6
+        usecase (Monitor System Performance Metrics) as UC_A5.7
+        usecase (View Retraining History) as UC_A5.8
+        usecase (Export AI Performance Report) as UC_A5.9
+        usecase (Initiate Model Retraining) as UC_A6
+        usecase (Configure AI Parameters) as UC_A7
+    }
+    
+    ' Appointment Management
+    package "Appointment Oversight" #E6E6FA {
+        usecase (View All Appointments) as UC_A8
+        usecase (Filter Appointments by Status) as UC_A8.1
+        usecase (Cancel Appointment) as UC_A8.2
+        usecase (Reschedule Appointment) as UC_A8.3
+        usecase (View Appointment Statistics) as UC_A8.4
+    }
+    
+    ' Diagnosis Management
+    package "Diagnosis Oversight" #F0E68C {
+        usecase (View All Diagnoses) as UC_A9
+        usecase (Review Pending Diagnoses) as UC_A9.1
+        usecase (Monitor Diagnosis Quality) as UC_A9.2
+        usecase (Flag Inconsistent Diagnoses) as UC_A9.3
+        usecase (Generate Diagnosis Reports) as UC_A9.4
+    }
+    
+    ' System Configuration
+    package "System Administration" #DDA0DD {
+        usecase (Configure System Settings) as UC_A10
+        usecase (Manage Email Templates) as UC_A10.1
+        usecase (Configure Notification Rules) as UC_A10.2
+        usecase (Set Data Retention Policies) as UC_A10.3
+        usecase (Manage API Integrations) as UC_A10.4
+        usecase (View Audit Logs) as UC_A11
+        usecase (Search Audit Trail) as UC_A11.1
+        usecase (Export Audit Logs) as UC_A11.2
+        usecase (Monitor Security Events) as UC_A11.3
+    }
+    
+    ' Content Management
+    package "Content & Communication" #FFDAB9 {
+        usecase (Manage System Announcements) as UC_A12
+        usecase (Send Broadcast Notifications) as UC_A13
+        usecase (Manage FAQ Content) as UC_A14
+        usecase (Review User Feedback) as UC_A15
+        usecase (Respond to Support Tickets) as UC_A15.1
+    }
+    
+    ' Backup & Maintenance
+    package "Data Management" #B0E0E6 {
+        usecase (Backup System Data) as UC_A16
+        usecase (Restore System Data) as UC_A17
+        usecase (Archive Old Records) as UC_A18
+        usecase (Manage Storage) as UC_A19
+    }
+}
+
+' Admin Associations
+admin --> UC_A1
+admin --> UC_A2
+admin --> UC_A3
+admin --> UC_A4
+admin --> UC_A5
+admin --> UC_A6
+admin --> UC_A7
+admin --> UC_A8
+admin --> UC_A9
+admin --> UC_A10
+admin --> UC_A11
+admin --> UC_A12
+admin --> UC_A13
+admin --> UC_A14
+admin --> UC_A15
+admin --> UC_A16
+admin --> UC_A17
+admin --> UC_A18
+admin --> UC_A19
+
+' Include Relationships
+UC_A1 ..> UC_A1.1 : <<include>>
+UC_A1 ..> UC_A1.2 : <<extend>>
+
+UC_A2 ..> UC_A2.1 : <<include>>
+UC_A2 ..> UC_A2.2 : <<include>>
+UC_A2 ..> UC_A2.3 : <<include>>
+UC_A2 ..> UC_A2.4 : <<include>>
+
+UC_A3 ..> UC_A3.1 : <<include>>
+UC_A3 ..> UC_A3.2 : <<include>>
+UC_A3 ..> UC_A3.3 : <<include>>
+UC_A3 ..> UC_A3.4 : <<extend>>
+
+UC_A4 ..> UC_A4.1 : <<include>>
+UC_A4 ..> UC_A4.2 : <<extend>>
+
+UC_A5 ..> UC_A5.1 : <<include>>
+UC_A5 ..> UC_A5.2 : <<include>>
+UC_A5 ..> UC_A5.3 : <<include>>
+UC_A5 ..> UC_A5.4 : <<include>>
+UC_A5 ..> UC_A5.5 : <<include>>
+UC_A5 ..> UC_A5.6 : <<include>>
+UC_A5 ..> UC_A5.7 : <<include>>
+UC_A5 ..> UC_A5.8 : <<include>>
+UC_A5 ..> UC_A5.9 : <<extend>>
+
+UC_A8 ..> UC_A8.1 : <<extend>>
+UC_A8 ..> UC_A8.2 : <<include>>
+UC_A8 ..> UC_A8.3 : <<include>>
+UC_A8 ..> UC_A8.4 : <<extend>>
+
+UC_A9 ..> UC_A9.1 : <<include>>
+UC_A9 ..> UC_A9.2 : <<extend>>
+UC_A9 ..> UC_A9.3 : <<extend>>
+UC_A9 ..> UC_A9.4 : <<extend>>
+
+UC_A10 ..> UC_A10.1 : <<include>>
+UC_A10 ..> UC_A10.2 : <<include>>
+UC_A10 ..> UC_A10.3 : <<include>>
+UC_A10 ..> UC_A10.4 : <<extend>>
+
+UC_A11 ..> UC_A11.1 : <<include>>
+UC_A11 ..> UC_A11.2 : <<extend>>
+UC_A11 ..> UC_A11.3 : <<extend>>
+
+UC_A15 ..> UC_A15.1 : <<include>>
+
+' External System Associations
+UC_A1.1 ..> email : <<uses>>
+UC_A13 ..> email : <<uses>>
+UC_A6 ..> ai : <<uses>>
+UC_A7 ..> ai : <<uses>>
+
+@enduml

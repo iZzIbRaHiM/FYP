@@ -1,0 +1,3 @@
+"""
+Messaging app initialization.
+"""

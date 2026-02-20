@@ -1,0 +1,10 @@
+node_modules
+__pycache__
+.git
+.gitignore
+*.md
+.env
+*.log
+build
+.dist
+coverage

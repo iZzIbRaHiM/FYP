@@ -1,0 +1,22 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# Install system deps for image handling
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt requirements-docker.txt /app/
+# Install torch CPU-only first (~200MB vs ~915MB CUDA) - ViT runs with DEVICE=cpu
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+RUN pip install --no-cache-dir -r requirements-docker.txt
+
+COPY . /app/
+RUN mkdir -p /app/cache
+
+EXPOSE 8001
+CMD ["python", "vit_service.py"]

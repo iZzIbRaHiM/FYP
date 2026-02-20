@@ -1,0 +1,115 @@
+@startuml Patient_Use_Cases
+
+!define PATIENT_COLOR #D1E8FF
+!define SYSTEM_COLOR #E8FAD1
+!define INCLUDE_COLOR #90EE90
+!define EXTEND_COLOR #FFD700
+
+skinparam actorStyle awesome
+skinparam packageStyle rectangle
+
+title BITE AI Platform - Patient Use Case Diagram
+
+actor Patient as patient <<User>>
+actor "Email System" as email <<External System>>
+actor "Payment Gateway" as pay <<External System>>
+actor "AI Engine" as ai <<External System>>
+
+rectangle "BITE AI Platform" {
+
+    ' Authentication & Account Management
+    package "Authentication & Account" PATIENT_COLOR {
+        usecase (Register Account) as UC_P1
+        usecase (Verify Email) as UC_P1.1
+        usecase (Login to System) as UC_P2
+        usecase (Handle Two-Factor Authentication) as UC_P2.1
+        usecase (Reset Password) as UC_P3
+        usecase (Manage Profile) as UC_P4
+        usecase (Change Email) as UC_P4.1
+        usecase (Deactivate Account) as UC_P4.2
+        usecase (Manage Consent & Privacy) as UC_P4.3
+    }
+
+    ' Appointments & Scheduling
+    package "Appointments" SYSTEM_COLOR {
+        usecase (Search Dentists/Clinics) as UC_P5
+        usecase (View Dentist Profile & Availability) as UC_P5.1
+        usecase (Book Appointment) as UC_P6
+        usecase (Reschedule Appointment) as UC_P6.1
+        usecase (Cancel Appointment) as UC_P6.2
+        usecase (View Appointment History) as UC_P6.3
+        usecase (Receive Appointment Notifications) as UC_P6.4
+    }
+
+    ' Imaging & Diagnosis
+    package "Imaging & AI Pre-screen" #FFF4CC {
+        usecase (Upload Dental X-ray/Image) as UC_P7
+        usecase (View Upload Status) as UC_P7.1
+        usecase (Receive AI Pre-diagnosis Summary) as UC_P8
+        usecase (View Final Dentist Diagnosis) as UC_P9
+        usecase (Download Diagnosis Report PDF) as UC_P9.1
+    }
+
+    ' Payments & Billing
+    package "Billing" #F0E68C {
+        usecase (View Invoice/Estimate) as UC_P10
+        usecase (Pay Invoice) as UC_P11
+        usecase (View Payment History) as UC_P11.1
+        usecase (Download Receipt) as UC_P11.2
+    }
+
+    ' Communication
+    package "Messaging & Notifications" #FFDAB9 {
+        usecase (Message Dentist/Clinic) as UC_P12
+        usecase (Receive System Notifications) as UC_P13
+        usecase (Submit Feedback/Rating) as UC_P14
+        usecase (Create Support Ticket) as UC_P15
+    }
+}
+
+' Associations
+patient --> UC_P1
+patient --> UC_P2
+patient --> UC_P3
+patient --> UC_P4
+patient --> UC_P5
+patient --> UC_P6
+patient --> UC_P7
+patient --> UC_P8
+patient --> UC_P9
+patient --> UC_P10
+patient --> UC_P11
+patient --> UC_P12
+patient --> UC_P13
+patient --> UC_P14
+patient --> UC_P15
+
+' Include/Extend relationships
+UC_P1 ..> UC_P1.1 : <<include>>
+UC_P2 ..> UC_P2.1 : <<extend>>
+UC_P4 ..> UC_P4.1 : <<include>>
+UC_P4 ..> UC_P4.2 : <<extend>>
+UC_P4 ..> UC_P4.3 : <<include>>
+
+UC_P5 ..> UC_P5.1 : <<include>>
+UC_P6 ..> UC_P6.1 : <<extend>>
+UC_P6 ..> UC_P6.2 : <<extend>>
+UC_P6 ..> UC_P6.3 : <<include>>
+UC_P6 ..> UC_P6.4 : <<extend>>
+
+UC_P7 ..> UC_P7.1 : <<include>>
+UC_P8 ..> UC_P9 : <<extend>>
+UC_P9 ..> UC_P9.1 : <<extend>>
+
+UC_P11 ..> UC_P11.1 : <<include>>
+UC_P11 ..> UC_P11.2 : <<extend>>
+
+' External System Associations
+UC_P1.1 ..> email : <<uses>>
+UC_P4.1 ..> email : <<uses>>
+UC_P6.4 ..> email : <<uses>>
+UC_P7 ..> ai : <<uses>>
+UC_P8 ..> ai : <<uses>>
+UC_P11 ..> pay : <<uses>>
+
+@enduml

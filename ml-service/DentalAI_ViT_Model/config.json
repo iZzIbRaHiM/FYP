@@ -1,0 +1,11 @@
+{
+    "num_classes": 9,
+    "img_size": 224,
+    "batch_size": 16,
+    "num_epochs": 13,
+    "learning_rate": 5e-05,
+    "weight_decay": 0.02,
+    "warmup_ratio": 0.15,
+    "seed": 42,
+    "early_stopping_patience": 3
+}

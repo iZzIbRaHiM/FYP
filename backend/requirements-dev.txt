@@ -1,0 +1,38 @@
+# Backend Dependencies - Development Version (SQLite)
+# Core Django
+Django==4.2.7
+djangorestframework==3.14.0
+django-cors-headers==4.3.1
+django-filter==23.3
+djangorestframework-simplejwt==5.3.0
+django-extensions==3.2.3
+
+# WebSocket Support (optional - install manually if needed)
+# channels==4.0.0
+# channels-redis==4.1.0
+# daphne==4.0.0
+
+# Caching and Queue (optional - install manually if needed)
+# redis==5.0.1
+# celery==5.3.4
+# django-redis==5.4.0
+# django-celery-beat==2.5.0
+
+# File handling
+Pillow==10.0.1
+
+# Authentication and Security
+bcrypt==4.0.1
+cryptography==41.0.7
+
+# Image Processing (opencv removed due to build issues - install manually if needed)
+# opencv-python-headless==4.8.1.78
+numpy==1.24.3
+
+# HTTP client
+requests==2.31.0
+
+# Utilities
+python-decouple==3.8
+python-dotenv==1.0.0
+pytz==2023.3

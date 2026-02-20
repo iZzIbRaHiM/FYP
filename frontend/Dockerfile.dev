@@ -1,0 +1,19 @@
+# Dev Dockerfile for CRA React app
+FROM node:18-alpine
+
+# Set work directory
+WORKDIR /app
+
+# Install deps first (better caching)
+COPY package.json package-lock.json* yarn.lock* ./
+RUN npm install --legacy-peer-deps || yarn install --frozen-lockfile || true
+
+# Copy source
+COPY . .
+
+# Useful env for file watching in Docker
+ENV CHOKIDAR_USEPOLLING=true
+ENV WATCHPACK_POLLING=true
+
+EXPOSE 3000
+CMD ["npm", "start"]

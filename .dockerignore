@@ -1,0 +1,16 @@
+# Used when building from project root (e.g. vit-service with Dockerfile.dev.from-root).
+# Exclude everything except ml-service and ML_Models to keep context small.
+backend
+frontend
+shared_storage
+infrastructure
+.git
+.gitignore
+*.md
+.env
+.env.*
+.idea
+.vscode
+__pycache__
+*.pyc
+node_modules

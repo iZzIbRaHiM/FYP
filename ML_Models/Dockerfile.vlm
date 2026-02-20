@@ -1,0 +1,28 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# System deps for image handling
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install PyTorch + torchvision CPU-only (smaller image)
+RUN pip install --no-cache-dir torch torchvision --index-url https://download.pytorch.org/whl/cpu
+
+# Install VLM dependencies
+COPY requirements-vlm.txt /app/
+RUN pip install --no-cache-dir -r requirements-vlm.txt
+
+# Copy the service script
+COPY vlm_quality_service.py /app/
+
+# Bake model into image (no host mount; fixes Windows Docker path issues)
+# Copies entire ML_Models context so dental_vlm_merged (or your model dir) is at /ml_models/
+COPY . /ml_models/
+ENV VLM_MODEL_DIR=/ml_models/dental_vlm_merged
+EXPOSE 8002
+CMD ["python", "vlm_quality_service.py"]
